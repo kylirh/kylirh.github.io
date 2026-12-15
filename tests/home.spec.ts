@@ -120,7 +120,11 @@ test('the play row stays independent and the social links fit on mobile', async 
     'href',
     'https://www.linkedin.com/in/kylir/',
   )
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  const fits = await page.evaluate(() => {
+    const root = document.documentElement
+    return root.scrollWidth <= root.clientWidth
+  })
+  expect(fits).toBe(true)
   await page.locator('.links').click({ position: { x: 240, y: 20 } })
   await expect(page).toHaveURL('/')
   await page.route('https://darkwar.kylir.com/', (route) => route.fulfill({ body: 'Dark War' }))

@@ -63,7 +63,11 @@ test('social labels expand on hover and fit on narrow screens with keyboard focu
   await expect
     .poll(() => linkedin.locator('.label span').evaluate((el) => el.clientWidth >= el.scrollWidth))
     .toBe(true)
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  const fits = await page.evaluate(() => {
+    const root = document.documentElement
+    return root.scrollWidth <= root.clientWidth
+  })
+  expect(fits).toBe(true)
 })
 
 test('the production build ships the staircase wipe without the demo', async ({

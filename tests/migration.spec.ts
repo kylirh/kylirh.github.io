@@ -43,7 +43,11 @@ test('wishlist filters work on a small screen with a keyboard', async ({ page })
     await expect(page.getByRole('status')).toHaveText(count + ' items')
     await expect(page.locator('main li:visible')).toHaveCount(count)
   }
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  const fits = await page.evaluate(() => {
+    const root = document.documentElement
+    return root.scrollWidth <= root.clientWidth
+  })
+  expect(fits).toBe(true)
 })
 
 test('error screen handles missing nested URLs with a dedicated 404 bitmap', async ({ page }) => {
