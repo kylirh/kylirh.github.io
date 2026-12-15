@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content'
+import Site from '../../layouts/Site.astro'
+import ProjectFeature from '../../components/ProjectFeature.astro'
+import '../../styles/home.css'
+const projects = await getCollection('projects')
+---
+
+<Site title="Projects · Kylir Horton" description="Games and software by Kylir Horton.">
+  <h1 class="page-title">Projects</h1>
+  {projects.map((project) => (
+    <ProjectFeature project={project} />
+  ))}
+</Site>

@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets'
+import { getCollection, render, type CollectionEntry } from 'astro:content'
+import Site from '../../layouts/Site.astro'
+import '../../styles/home.css'
+import '../../styles/reading.css'
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects')
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }))
+}
+interface Props {
+  project: CollectionEntry<'projects'>
+}
+const { project } = Astro.props
+const { Content } = await render(project)
+const { title, description, artwork, alt, action, url } = project.data
+---
+
+<Site
+  preview="/share/project.png"
+  previewAlt={alt}
+  title={title + ' · Kylir Horton'}
+  description={description}
+>
+  <article class="reading">
+    <h1>{title}</h1>
+    <p class="lede">{description}</p>
+    <a class="play" href={url}>
+      {action}
+    </a>
+    <div class="frame">
+      <Image
+        src={artwork}
+        alt={alt}
+        loading="eager"
+        class="screen"
+        widths={[640, 960, 1440]}
+        sizes="(max-width:1068px) 88vw,940px"
+      />
+    </div>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Site>

@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+interface Props {
+  project: CollectionEntry<'projects'>
+  heading?: 'h2' | 'h3'
+}
+const { project, heading: Heading = 'h2' } = Astro.props
+const game = project.data
+---
+
+<div class="project">
+  <div class="frame">
+    <div class="bar" aria-hidden="true">
+      {game.title}
+    </div>
+    <Image
+      src={game.artwork}
+      alt={game.alt}
+      class="screen"
+      widths={[640, 960, 1440]}
+      sizes="(max-width: 1068px) 88vw, 940px"
+      loading="eager"
+    />
+  </div>
+  <div class="desc">
+    <Heading class="entry-title">
+      <a href={`/projects/${project.id}/`}>{game.title}</a>
+    </Heading>
+    <p>{game.description}</p>
+  </div>
+  <div class="links">
+    <a class="play" href={game.url}>
+      {game.action}
+    </a>
+  </div>
+</div>

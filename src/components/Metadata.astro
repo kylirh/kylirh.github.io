@@ -1,0 +1,69 @@
+---
+import { name, profiles } from '../site'
+interface Props {
+  title: string
+  description: string
+  preview: string
+  previewAlt: string
+  article?: { headline: string; date: Date }
+}
+const { title, description, preview, previewAlt, article } = Astro.props
+const home = Astro.site!.href
+const canonical = new URL(Astro.url.pathname, home).href
+const image = new URL(preview, home).href
+const author = { '@id': home + '#kylir' }
+const graph = [
+  { '@type': 'Person', ...author, name, url: home, sameAs: profiles.map((p) => p.url) },
+  { '@type': 'WebSite', '@id': home + '#website', name, url: home, author },
+  ...(article
+    ? [
+        {
+          '@type': 'BlogPosting',
+          url: canonical,
+          headline: article.headline,
+          datePublished: article.date,
+          author,
+          image,
+          description,
+          mainEntityOfPage: canonical,
+        },
+      ]
+    : []),
+]
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': graph,
+}).replaceAll('<', '\\u003c')
+const code = import.meta.env.PUBLIC_GOATCOUNTER_CODE?.trim()
+if (code && !/^[a-z0-9-]+$/i.test(code)) throw new Error('Expected a GoatCounter site code')
+---
+
+<link rel="canonical" href={canonical} />
+<link rel="alternate" type="application/rss+xml" title={name} href="/rss.xml" />
+<meta name="author" content={name} />
+<meta property="og:site_name" content={name} />
+<meta property="og:type" content={article ? 'article' : 'website'} />
+{article && <meta property="article:published_time" content={article.date.toISOString()} />}
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={image} />
+<meta property="og:image:alt" content={previewAlt} />
+<meta property="og:url" content={canonical} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:creator" content="@kylir" />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={previewAlt} />
+<script type="application/ld+json" is:inline set:html={structuredData} />
+{import.meta.env.PROD && code && <script is:inline data-code={code}>
+  if (location.hostname === 'kylir.com') {
+    const counter = document.createElement('script')
+    counter.dataset.goatcounter =
+      'https://' + document.currentScript.dataset.code + '.goatcounter.com/count'
+    counter.dataset.goatcounterSettings = JSON.stringify({
+      path: location.pathname,
+      referrer: document.referrer ? new URL(document.referrer).origin : '',
+    })
+    counter.src = 'https://gc.zgo.at/count.js'
+    document.head.append(counter)
+  }
+</script>}

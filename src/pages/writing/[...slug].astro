@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets'
+import { render, type CollectionEntry } from 'astro:content'
+import { getPosts, formatDate } from '../../posts'
+import Site from '../../layouts/Site.astro'
+import PostPreview from '../../components/PostPreview.astro'
+import '../../styles/home.css'
+import '../../styles/reading.css'
+
+// Generate the index only when at least one article is visible.
+export async function getStaticPaths() {
+  const posts = await getPosts()
+  if (!posts.length) return []
+  return [
+    { params: { slug: undefined }, props: { posts } },
+    ...posts.map((post) => ({ params: { slug: post.id }, props: { post } })),
+  ]
+}
+interface Props {
+  posts?: CollectionEntry<'writing'>[]
+  post?: CollectionEntry<'writing'>
+}
+const { posts, post } = Astro.props
+const article = post && (await render(post))
+---
+
+<Site
+  title={(post?.data.title ?? 'Writing') + ' · Kylir Horton'}
+  description={post?.data.description ?? 'Notes on building games and software by Kylir Horton.'}
+  preview={post?.data.artwork.src}
+  previewAlt={post?.data.alt}
+  article={post && { headline: post.data.title, date: post.data.date }}
+  unlisted={post?.data.draft ?? posts?.every((p) => p.data.draft)}
+>
+  {posts && (
+    <>
+      <h1 class="page-title">Writing</h1>
+      {posts.map((entry) => (
+        <PostPreview post={entry} />
+      ))}
+    </>
+  )}
+  {post && article && (
+    <article class="reading">
+      <h1>{post.data.title}</h1>
+      <div class="byline">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        {post.data.draft && <span class="draft">Draft</span>}
+      </div>
+      <div class="frame">
+        <Image src={post.data.artwork} width={940} alt={post.data.alt} loading="eager" />
+      </div>
+      <div class="prose">
+        <article.Content />
+      </div>
+    </article>
+  )}
+</Site>

@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+import { formatDate } from '../posts'
+interface Props {
+  post: CollectionEntry<'writing'>
+  heading?: 'h2' | 'h3'
+}
+const { post, heading: Heading = 'h2' } = Astro.props
+const { title, artwork, alt, date, description } = post.data
+---
+
+<article class="article">
+  <div class="frame">
+    <Image src={artwork} width={700} alt={alt} />
+  </div>
+  <div>
+    <Heading class="entry-title">
+      <a href={`/writing/${post.id}/`}>{title}</a>
+    </Heading>
+    <time datetime={date.toISOString()}>{formatDate(date)}</time>
+    <p>{description}</p>
+  </div>
+</article>

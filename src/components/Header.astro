@@ -1,0 +1,71 @@
+---
+import { name, email } from '../site'
+interface Props {
+  showWriting: boolean
+}
+---
+
+<header>
+  <a class="brand" href="/">
+    <span class="mark"></span>
+    {name}
+  </a>
+  <nav id="menu" aria-label="Main">
+    <a href="/projects/">Projects</a>
+    {Astro.props.showWriting && <a href="/writing/">Writing</a>}
+    <a class="mail" href={'mailto:' + email}>
+      {email}
+    </a>
+  </nav>
+  <button id="theme" aria-label="Switch theme">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" />
+      <path fill="currentColor" d="M12 2a10 10 0 0 0 0 20z" />
+    </svg>
+  </button>
+  <button class="hamb" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+    ☰
+  </button>
+</header>
+<script>
+  const header = document.querySelector('header')!
+  const toggle = header.querySelector<HTMLButtonElement>('.hamb')!
+  function menu(open: boolean) {
+    header.classList.toggle('on', open)
+    toggle.setAttribute('aria-expanded', String(open))
+  }
+  toggle.onclick = () => {
+    const open = !header.classList.contains('on')
+    menu(open)
+    if (open) header.querySelector<HTMLAnchorElement>('nav a')?.focus()
+  }
+  header.addEventListener('focusout', (event) => {
+    if (event.relatedTarget instanceof Node && !header.contains(event.relatedTarget)) menu(false)
+  })
+  header.querySelectorAll('a').forEach((link) => (link.onclick = () => menu(false)))
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && header.classList.contains('on')) {
+      menu(false)
+      toggle.focus()
+    }
+  })
+  const theme = document.querySelector<HTMLButtonElement>('#theme')!
+  const systemLight = matchMedia('(prefers-color-scheme: light)')
+  const root = document.documentElement
+  function syncTheme() {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : !systemLight.matches
+    theme.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode')
+  }
+  theme.onclick = () => {
+    const dark = getComputedStyle(root).colorScheme === 'dark'
+    root.dataset.theme = dark ? 'light' : 'dark'
+    try {
+      localStorage.setItem('kylir-theme', root.dataset.theme)
+    } catch {
+      // Storage may be blocked. The in-memory theme still works.
+    }
+    syncTheme()
+  }
+  systemLight.addEventListener('change', syncTheme)
+  syncTheme()
+</script>

@@ -1,0 +1,14 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    mask-size: 100% 100%;
+    animation: stairs 320ms step-end both;
+  }
+}

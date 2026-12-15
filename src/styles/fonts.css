@@ -1,0 +1,35 @@
+@font-face {
+  font-family: Book;
+  src: url('/fonts/eb-garamond-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: Book;
+  src: url('/fonts/eb-garamond-latin-400-italic.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: Sans;
+  src: url('/fonts/instrument-sans-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: Sans;
+  src: url('/fonts/instrument-sans-latin-600-normal.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: Mac;
+  src: url('/fonts/chicagoflf.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}

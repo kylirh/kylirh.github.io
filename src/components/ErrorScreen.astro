@@ -1,0 +1,108 @@
+---
+import '../styles/home.css'
+import Site from '../layouts/Site.astro'
+interface Props {
+  missing?: boolean
+}
+const { missing = false } = Astro.props
+// Preserve the original 22 × 5 "UH-OH" bitmap.
+const rows = missing
+  ? ['#..#..###..#..#', '#..#.#...#.#..#', '####.#...#.####', '...#.#...#....#', '...#..###.....#']
+  : [
+      '#..#.#..#.....##..#..#',
+      '#..#.#..#....#..#.#..#',
+      '#..#.####.##.#..#.####',
+      '#..#.#..#....#..#.#..#',
+      '.##..#..#.....##..#..#',
+    ]
+---
+
+<Site
+  unlisted
+  title={missing ? 'Page not found · Kylir Horton' : 'Nuts! Something broke. · Kylir Horton'}
+>
+  <div class="error-window frame">
+    <div class="bar">{missing ? '404' : 'Error'}</div>
+    <div class="message">
+      <div class="pixels" style={`--columns: ${rows[0].length}`} aria-hidden="true">
+        {rows.flatMap((row) =>
+          Array.from(row, (pixel) => <span class:list={[pixel === '#' && 'lit']}></span>),
+        )}
+      </div>
+      <h1>
+        <img src="/error/error-32.png" alt="" width="32" height="32" />{' '}
+        {missing ? 'Dang! Page not found.' : 'Nuts! Something broke.'}
+      </h1>
+      <p>
+        {missing
+          ? "Sorry, your link looks broken! I don't know what to tell you."
+          : 'Sorry, an error occurred. That’s all I know.'}
+      </p>
+    </div>
+  </div>
+</Site>
+<style>
+  .error-window {
+    margin: clamp(48px, 12vh, 140px) auto 0;
+  }
+  .message {
+    border: 1px solid;
+    border-radius: 2px;
+    text-align: center;
+    padding: clamp(36px, 6vw, 76px) 5%;
+  }
+  .pixels {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), 1fr);
+    max-width: calc(var(--columns) * 36px);
+    margin: 0 auto 44px;
+  }
+  .pixels span {
+    aspect-ratio: 36/42;
+  }
+  .lit {
+    background: url('/error/broken.gif') center/91% auto no-repeat;
+    image-rendering: pixelated;
+  }
+  h1 {
+    font-size: clamp(35px, 5vw, 60px);
+    line-height: 1.08;
+    letter-spacing: -0.023em;
+    text-wrap: balance;
+  }
+  .message img {
+    display: inline;
+    width: 32px;
+    border: none;
+  }
+  p {
+    margin: 20px auto 0;
+    text-wrap: balance;
+  }
+</style>
+<script>
+  const pixels = document.querySelectorAll<HTMLElement>('.pixels .lit')
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  let timer: number | undefined
+  function flicker() {
+    if (document.hidden || motion.matches) return
+    const pixel = pixels[Math.floor(Math.random() * pixels.length)]
+    pixel.animate(
+      [
+        { opacity: 1 },
+        { opacity: 0.2, offset: 0.3 },
+        { opacity: 0.2, offset: 0.7 },
+        { opacity: 1 },
+      ],
+      1000,
+    )
+    timer = window.setTimeout(flicker, 120)
+  }
+  function sync() {
+    clearTimeout(timer)
+    if (!motion.matches && !document.hidden) timer = window.setTimeout(flicker, 2000)
+  }
+  motion.addEventListener('change', sync)
+  document.addEventListener('visibilitychange', sync)
+  sync()
+</script>

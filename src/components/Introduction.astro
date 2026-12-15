@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets'
+import portrait from '../assets/portrait.png'
+import '../styles/introduction.css'
+---
+
+<div class="hero">
+  <div class="face">
+    <Image src={portrait} alt="" width={480} loading="eager" fetchpriority="high" />
+  </div>
+  <div class="intro">
+    <h1>
+      I am <span data-opens="bio">Kylir</span>
+      <span id="bio">
+        . I like to write <span data-opens="work">software</span>
+        <span id="work">
+          {' '}
+          for the <span data-opens="web">web</span>
+          <span id="web"> in TypeScript</span>
+        </span>{' '}
+        and build <span data-opens="games">games</span>
+        <span id="games">
+          . Right now I’m working on <span data-opens="war">Dark War</span>
+          <span id="war">
+            , a <span data-opens="genre">roguelike</span>
+            <span id="genre"> about making a ruined world feel like home</span>. It started as a
+            love letter to <span data-opens="memory">Mission Thunderbolt</span>
+            <span id="memory">, a game I loved as a kid</span>
+          </span>
+        </span>
+        .
+      </span>
+    </h1>
+    <span class="sr" role="status"></span>
+  </div>
+</div>
+<script>
+  import { setupIntroduction } from '../scripts/introduction'
+  setupIntroduction(document.querySelector('.intro')!)
+</script>

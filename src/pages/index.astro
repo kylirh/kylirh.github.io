@@ -1,0 +1,27 @@
+---
+import { getEntry } from 'astro:content'
+import Site from '../layouts/Site.astro'
+import Introduction from '../components/Introduction.astro'
+import PostPreview from '../components/PostPreview.astro'
+import ProjectFeature from '../components/ProjectFeature.astro'
+import { getPosts } from '../posts'
+import '../styles/home.css'
+
+const project = await getEntry('projects', 'dark-war')
+if (!project) throw new Error('Missing featured project')
+const [latest] = await getPosts()
+---
+
+<Site>
+  <Introduction />
+  <section id="projects">
+    <h2 class="divider">Selected Project</h2>
+    <ProjectFeature project={project} heading="h3" />
+  </section>
+  {latest && (
+    <section id="writing">
+      <h2 class="divider">Latest Writing</h2>
+      <PostPreview post={latest} heading="h3" />
+    </section>
+  )}
+</Site>

@@ -1,0 +1,57 @@
+---
+import Site from '../layouts/Site.astro'
+const entries = [
+  ['beginning', 'In the beginning we are friends…'],
+  ['bworld', 'Da Bacon World'],
+  ['choice', 'A painful pleasure, the consequence of choice'],
+  ['extremities', 'Extremities'],
+  ['k-ninja', 'The K-NINJA'],
+  ['long-road', 'The Long Road'],
+  ['masks', 'Broke Masks'],
+  ['mind-gone', 'Mind gone to be forced back'],
+  ['mission', 'Mission Statement'],
+  ['push', 'Push'],
+  ['race', 'The Race'],
+  ['reveal-slides-1', 'Kylir’s April Scrum'],
+  ['reveal-slides-2', 'Kylir’s December Reveal'],
+  ['smurf', 'Blue Smurf'],
+  ['so-it-seems', 'Or so it seems'],
+]
+---
+
+<Site title="Archive · Kylir Horton" unlisted>
+  <h1>Archive</h1>
+  <ul>
+    {entries.map(([path, title]) => (
+      <li>
+        <a href={`/archive/${path}/`}>{title}</a>
+      </li>
+    ))}
+    <li>
+      <a href="/archive/stories.zip" download>
+        Stories (ZIP)
+      </a>
+    </li>
+  </ul>
+</Site>
+<style>
+  h1 {
+    margin: 60px 0 36px;
+    font-size: clamp(56px, 8vw, 90px);
+    letter-spacing: -0.023em;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    max-width: 70ch;
+  }
+  li {
+    padding: 12px 0;
+    border-top: 1px solid var(--ink);
+  }
+  a {
+    font:
+      16px/1.6 Mac,
+      sans-serif;
+  }
+</style>

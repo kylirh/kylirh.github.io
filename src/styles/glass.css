@@ -1,0 +1,103 @@
+body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 39% 53% at 48% 40%, var(--wash), transparent 100%),
+    radial-gradient(ellipse 29% 36% at 12% 6%, var(--amber), transparent 98%),
+    radial-gradient(ellipse 32% 48% at 94% 18%, var(--violet), transparent 100%),
+    radial-gradient(ellipse 26% 39% at 77% 94%, var(--bloom), transparent 100%),
+    radial-gradient(ellipse 32% 51% at 6% 80%, var(--mint), transparent 100%),
+    radial-gradient(ellipse 32% 42% at 61% -9%, var(--sky), transparent 100%),
+    radial-gradient(ellipse 32% 46% at 23% 38%, var(--bloom), transparent 100%), var(--bg);
+  opacity: 0.59;
+}
+header,
+footer,
+.draft,
+.frame,
+.play {
+  background: var(--panel);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  header,
+  footer,
+  .draft,
+  .frame,
+  .play {
+    -webkit-backdrop-filter: var(--frost);
+    backdrop-filter: var(--frost);
+    background: linear-gradient(150deg, var(--glint), transparent 46%), var(--glass);
+  }
+  header,
+  footer {
+    background: var(--bar-glass);
+  }
+}
+.play {
+  position: relative;
+  box-shadow: none;
+}
+.play::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+}
+.play:is(:hover, :focus-visible, :active) {
+  color: var(--bg);
+  box-shadow: none;
+  background-color: var(--accent);
+  background-image: none;
+  border-color: var(--accent);
+}
+.play:is(:hover, :focus-visible, :active)::before {
+  border-color: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  a,
+  button,
+  .play::before {
+    transition:
+      color 140ms ease-out,
+      background-color 140ms ease-out,
+      border-color 140ms ease-out;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  header,
+  footer,
+  .draft,
+  .frame,
+  .play {
+    background: var(--panel);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  z-index: -1;
+}
+.dither {
+  position: absolute;
+  inset: 0;
+}
+.dither canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+.dither .measure {
+  display: block;
+  height: 100vh;
+  height: 100svh;
+  position: absolute;
+  width: 100%;
+}

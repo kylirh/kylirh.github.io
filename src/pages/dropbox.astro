@@ -1,0 +1,16 @@
+---
+import Site from '../layouts/Site.astro'
+import { email } from '../site'
+import '../styles/home.css'
+import '../styles/reading.css'
+---
+
+<Site title="Feedback · Kylir Horton" unlisted>
+  <h1 class="page-title">Feedback</h1>
+  <div class="prose">
+    <p>
+      The old Drop Box is gone. You can still send me feedback at{' '}
+      <a href={'mailto:' + email}>{email}</a>.
+    </p>
+  </div>
+</Site>

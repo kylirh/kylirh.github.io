@@ -1,0 +1,93 @@
+---
+import { getPosts } from '../posts'
+import Metadata from '../components/Metadata.astro'
+import Header from '../components/Header.astro'
+import { name, profiles } from '../site'
+import '../styles/base.css'
+import '../styles/glass.css'
+import '../styles/transitions.css'
+
+interface Props {
+  title?: string
+  preview?: string
+  previewAlt?: string
+  article?: { headline: string; date: Date }
+  description?: string
+  unlisted?: boolean
+}
+const {
+  title = name,
+  preview = '/share/home.png',
+  previewAlt = 'Kylir Horton, software developer and game maker, with a pixel art portrait.',
+  article,
+  description = 'Kylir Horton writes software and builds games, including Dark War.',
+  unlisted = false,
+} = Astro.props
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {unlisted ? (
+      <meta name="robots" content="noindex,nofollow" />
+    ) : (
+      <Metadata {title} {description} {preview} {previewAlt} {article} />
+    )}
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/eb-garamond-latin-400-normal.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/pixels.css" />
+    <link rel="icon" href="/icons/k.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/k-180.png" />
+    <script is:inline>
+      const root = document.documentElement
+      root.classList.add('js')
+      try {
+        const saved = localStorage.getItem('kylir-theme')
+        if (saved === 'light' || saved === 'dark') root.dataset.theme = saved
+      } catch {
+        // Storage may be blocked. The in-memory theme still works.
+      }
+    </script>
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true">
+      <div class="dither">
+        <span class="measure"></span>
+        <canvas></canvas>
+      </div>
+    </div>
+    <a href="#main" class="skip">
+      Skip to content
+    </a>
+    <Header showWriting={(await getPosts()).length > 0} />
+    <main id="main">
+      <slot />
+    </main>
+    <footer>
+      © {new Date().getUTCFullYear()} {name}
+      <nav class="social" aria-label="Social profiles">
+        {profiles.map(({ label, url, icon }) => (
+          <a href={url} rel="me" aria-label={label}>
+            <span class="icon" style={`mask-image:url(/icons/${icon}.svg)`}></span>
+            <span class="label" aria-hidden="true">
+              <span>{label}</span>
+            </span>
+          </a>
+        ))}
+      </nav>
+    </footer>
+    <script>
+      import { setupDither } from '../scripts/dither'
+      setupDither()
+    </script>
+  </body>
+</html>
