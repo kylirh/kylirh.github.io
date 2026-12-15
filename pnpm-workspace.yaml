@@ -1,0 +1,3 @@
+# Remove when SVGO and css-select accept the patched parser directly.
+overrides:
+  'css-what@7': '8.1.0'
