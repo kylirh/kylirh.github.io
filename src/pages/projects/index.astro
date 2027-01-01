@@ -8,6 +8,11 @@ const projects = await getCollection('projects')
 
 <Site title="Projects · Kylir Horton" description="Games and software by Kylir Horton.">
   <h1 class="page-title">Projects</h1>
+  <p style="margin-bottom:2rem">
+    <a style="text-decoration:underline" href="/factory/">
+      Follow Dark Factory’s build activity ↗
+    </a>
+  </p>
   {projects.map((project) => (
     <ProjectFeature project={project} />
   ))}

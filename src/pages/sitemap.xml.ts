@@ -6,7 +6,7 @@ import { getPosts } from '../posts'
 export const GET: APIRoute = async ({ site }) => {
   const projects = await getCollection('projects')
   const posts = await getPosts(false)
-  const paths = ['/', '/projects/', ...projects.map(({ id }) => `/projects/${id}/`)]
+  const paths = ['/', '/projects/', '/factory/', ...projects.map(({ id }) => `/projects/${id}/`)]
   if (posts.length) paths.push('/writing/', ...posts.map(({ id }) => `/writing/${id}/`))
   const urls = paths.map(
     (path) => `<url><loc>${new URL(path, site).href.replaceAll('&', '&amp;')}</loc></url>`,

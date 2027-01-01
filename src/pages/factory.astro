@@ -1,0 +1,92 @@
+---
+import Site from '../layouts/Site.astro'
+import FactorySky from '../components/FactorySky.astro'
+import '../styles/factory.css'
+---
+
+<Site
+  title="Dark Factory · Kylir Horton"
+  description="Follow the overnight software factory, from the work queue to verified commits."
+>
+  <div class="factory">
+    <div class="flyover">
+      <FactorySky />
+      <div class="intro">
+        <div class="signal" id="signal" role="status">
+          Connecting
+        </div>
+        <h1>Dark Factory</h1>
+        <p>
+          Automated builds for <a href="/projects/dark-war/">Dark War</a> and the factory itself.
+        </p>
+        <div id="updated">Loading the latest report…</div>
+      </div>
+    </div>
+    <noscript>
+      Enable JavaScript to view the dashboard or read the{' '}
+      <a href="/factory-snapshot.json">saved report</a>.
+    </noscript>
+    <div class="strip" id="summary" aria-label="Job counts"></div>
+    <div class="boards">
+      <section class="work panel">
+        <div class="subhead">
+          <h2>Job activity</h2>
+          <a href="https://github.com/kylirh/dark-factory" class="out">
+            GitHub ↗
+          </a>
+        </div>
+        <div id="filters" role="group" aria-label="Filter jobs">
+          {['All', 'Queue', 'Attention', 'Merged'].map((t, i) => (
+            <button type="button" aria-pressed={i === 0}>
+              {t}
+            </button>
+          ))}
+        </div>
+        <div id="jobs"></div>
+        <button id="more" hidden>
+          Show more jobs ↓
+        </button>
+      </section>
+      <aside>
+        <section class="panel">
+          <div class="subhead">
+            <h2>Usage remaining</h2>
+          </div>
+          <div class="meters">
+            <span>Subscription</span>
+            <span>5 hours</span>
+            <span>Weekly</span>
+          </div>
+          <div id="providers"></div>
+          <p class="fine">Last reported balances. Grok has a weekly limit only.</p>
+        </section>
+        <section class="panel">
+          <div class="subhead">
+            <h2>Builder activity</h2>
+          </div>
+          <div id="week"></div>
+          <div id="tokens"></div>
+          <p class="fine">
+            Reported tokens across recorded jobs. Providers count cached input differently.
+          </p>
+        </section>
+        <section class="panel" id="backlog">
+          <h2>Backlog candidates</h2>
+          <div id="next"></div>
+        </section>
+      </aside>
+    </div>
+    <div class="credits">
+      <a href="/Dark-Factory.scriptable" download>
+        Get the iPhone widget ↓
+      </a>
+      <a href="https://github.com/kylirh/dark-factory/blob/main/PUBLIC-DASHBOARD.md">
+        How it works ↗
+      </a>
+    </div>
+  </div>
+  <script>
+    import { dashboard } from '../scripts/factory'
+    dashboard()
+  </script>
+</Site>

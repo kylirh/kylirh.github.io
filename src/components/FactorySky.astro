@@ -1,0 +1,87 @@
+---
+/** Small, deterministic industrial skyline drawn on a three-pixel grid. */
+const range = (n: number) => Array.from({ length: n }, (_, i) => i)
+const windows = (x: number, y: number, n: number, h: number) =>
+  range(n * h).map((i) => ({
+    x: x + (i % n) * 5,
+    y: y + Math.floor(i / n) * 6,
+    fill: ['#ffd486', '#f89c69', '#617391', '#233957', '#ffd486', '#344a69', '#f59965'][
+      (i * 13 + y + Math.floor(i / n) * 3) % 7
+    ],
+  }))
+---
+
+<svg class="sky" aria-hidden="true" viewBox="0 0 240 90" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#121f38" />
+      <stop offset=".47" stop-color="#3b4171" />
+      <stop offset=".79" stop-color="#d27975" />
+      <stop offset="1" stop-color="#ffb464" />
+    </linearGradient>
+    <linearGradient id="haze">
+      <stop stop-color="#101e30" />
+      <stop offset=".37" stop-color="#101e30" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="240" height="90" fill="url(#dusk)" />
+  {range(64).map((i) => (
+    <rect
+      x={(i * 71) % 240}
+      y={((i + 7) * 19 + i * i * 3) % 53}
+      width="1"
+      height="1"
+      fill={i % 3 ? '#9aaeca' : '#fff5cc'}
+    />
+  ))}
+  <path
+    fill="#ffda91"
+    d="M76 18h10v1h3v2h2v2h2v4h1v8h-1v4h-2v2h-2v2h-3v1H76v-1h-3v-2h-2v-2h-2v-4h-1v-8h1v-4h2v-2h2v-2h3z"
+  />
+  <path fill="#fff0bd" d="M76 18h10v1h3v2h2v2h1v2h-8v2H69v-4h2v-2h2v-2h3z" />
+  <path fill="#d39191" d="M44 35h25v-2h10v2h9v1H44zm25 5h26v2H69zm-10 4h34v2H59z" />
+  <path fill="#725b8a" d="M110 38h20v-2h9v-1h17v2h6v1h13v2h-65zm76-12h23v-2h19v-1h12v4h-54z" />
+  {range(35).map((i) => (
+    <rect x={i * 7} y={54 + ((i * 7) % 15)} width="8" height="36" fill="#584c74" />
+  ))}
+  {range(28).map((i) => (
+    <rect x={i * 9} y={62 + ((i * 17) % 13)} width="10" height="30" fill="#333958" />
+  ))}
+  {[102, 189, 230].map((x, i) => (
+    <g transform={`translate(${x} ${[43, 30, 38][i]})`}>
+      <path
+        d="M0 0v44m-8-33h16M-5 6h10M0 8l-6 36M0 8l6 36M-3 21l7 7-8 8m7-15-7 7 8 8"
+        stroke="#182841"
+        fill="none"
+      />
+      <rect x="-1" y="-1" width="2" height="2" fill="#ff9475" />
+    </g>
+  ))}
+  <path
+    d="M151 27h8v-5h6v-3h11v-3h7v-3h14v-2h13v-1h-22v1h-13v2h-9v2h-8v3h-5v4h-2z"
+    fill="#687399"
+    opacity=".74"
+  />
+  <path d="M131 38h5v-4h5v-3h11v-2h9v-1h-17v1h-7v2h-5z" fill="#7981a1" />
+  {[129, 150].map((x, i) => (
+    <g transform={`translate(${x} ${i ? 25 : 36})`}>
+      <path fill="#14223b" d="M0 0h9v4H8v20h1v25H0V24h1V4H0z" />
+      <path fill="#445574" d="M2 4h3v42H2z" />
+      <path fill="#c06c65" d="M1 8h7v4H1zm0 9h7v4H1z" />
+      <path fill="#ff9670" d="M0 0h9v1H0zm1 8h4v4H1zm0 9h4v4H1z" />
+    </g>
+  ))}
+  <path d="M85 82V64h30V49h8v-3h23v2h16V38h16v5h6v16h15v-8h16v4h7v22h18v13H70z" fill="#182942" />
+  <path d="M115 49h44v2h-44zm47-11h16v2h-16zm37 13h16v1h-16z" fill="#a87b89" />
+  {[...windows(118, 53, 8, 2), ...windows(165, 44, 3, 4), ...windows(202, 56, 3, 2)].map((w) => (
+    <rect {...w} width="3" height="3" />
+  ))}
+  <path d="M60 87V76h40v-6h23v-7h19v8l16-8v8l16-8v8l16-8v8h32v-5h18v24H60z" fill="#0d1d30" />
+  <path d="M142 71h16v-8zm16 0h16v-8zm16 0h16v-8z" fill="#314762" />
+  {[...windows(103, 74, 17, 1), ...windows(193, 75, 8, 1), ...windows(126, 67, 3, 1)].map((w) => (
+    <rect {...w} width="3" height="3" />
+  ))}
+  <path d="M0 88h240" stroke="#354969" />
+  <path d="M70 88h64m4 0h16m35 0h22" stroke="#e0a072" />
+  <rect width="240" height="90" fill="url(#haze)" />
+</svg>
